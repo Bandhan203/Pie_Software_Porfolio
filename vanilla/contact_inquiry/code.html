@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#1d1c17",
+                        "on-secondary-container": "#b9b5ad",
+                        "on-primary-container": "#543d0c",
+                        "tertiary": "#cac8c8",
+                        "surface-container-highest": "#353534",
+                        "surface": "#131313",
+                        "tertiary-container": "#aeadad",
+                        "inverse-primary": "#745a27",
+                        "secondary-fixed": "#e7e2da",
+                        "tertiary-fixed-dim": "#c8c6c6",
+                        "surface-container": "#201f1f",
+                        "on-surface": "#e5e2e1",
+                        "error-container": "#93000a",
+                        "surface-container-low": "#1c1b1b",
+                        "primary-fixed": "#ffdea4",
+                        "on-primary-fixed-variant": "#5a4312",
+                        "on-primary-fixed": "#261900",
+                        "on-secondary": "#32302b",
+                        "primary-container": "#c9a96e",
+                        "tertiary-fixed": "#e4e2e1",
+                        "error": "#ffb4ab",
+                        "surface-bright": "#3a3939",
+                        "on-background": "#e5e2e1",
+                        "background": "#131313",
+                        "on-tertiary-container": "#414141",
+                        "surface-tint": "#e4c285",
+                        "on-surface-variant": "#d0c5b5",
+                        "on-error-container": "#ffdad6",
+                        "outline": "#998f81",
+                        "surface-container-high": "#2a2a2a",
+                        "primary-fixed-dim": "#e4c285",
+                        "outline-variant": "#4d463a",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "secondary": "#cac6be",
+                        "on-tertiary": "#303030",
+                        "primary": "#e6c487",
+                        "inverse-on-surface": "#313030",
+                        "on-primary": "#412d00",
+                        "secondary-container": "#494741",
+                        "surface-variant": "#353534",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "secondary-fixed-dim": "#cac6be",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-dim": "#131313",
+                        "on-secondary-fixed-variant": "#494741",
+                        "on-error": "#690005"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Noto Serif"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            font-family: 'Inter', sans-serif;
+        }
+        .serif-italic {
+            font-family: 'Noto Serif', serif;
+            font-style: italic;
+        }
+        .label-caps {
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+        }
+    </style>
+</head>
+<body class="bg-surface selection:bg-primary/30">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl flex justify-between items-center px-12 py-6 w-full">
+<div class="text-xl font-bold tracking-widest text-[#E5E2E1]">ESTATE DIGITAL</div>
+<div class="hidden md:flex items-center space-x-12">
+<a class="text-[#E5E2E1]/70 uppercase text-[10px] tracking-widest hover:text-[#E6C487] transition-colors duration-300" href="#">Work</a>
+<a class="text-[#E5E2E1]/70 uppercase text-[10px] tracking-widest hover:text-[#E6C487] transition-colors duration-300" href="#">Services</a>
+<a class="text-[#E5E2E1]/70 uppercase text-[10px] tracking-widest hover:text-[#E6C487] transition-colors duration-300" href="#">About</a>
+<a class="text-[#E6C487] border-b border-[#E6C487] pb-1 uppercase text-[10px] tracking-widest" href="#">Contact</a>
+</div>
+<button class="label-caps text-[10px] border border-outline px-6 py-2 hover:bg-primary hover:text-on-primary transition-all duration-300">Inquiry</button>
+</nav>
+<main class="pt-40">
+<!-- Hero Section -->
+<section class="px-12 md:px-24 mb-32">
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-24 items-end">
+<div>
+<span class="label-caps text-xs text-primary mb-6 block">Direct Connection</span>
+<h1 class="text-6xl md:text-8xl font-headline leading-tight tracking-tighter">
+                        Start the <br/>
+<span class="serif-italic">Inquiry</span>
+</h1>
+</div>
+<div class="pb-4">
+<p class="text-on-surface-variant font-body text-lg max-w-md leading-relaxed">
+                        We transform architectural vision into digital reality. Every project begins with a conversation about space, intent, and precision.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Main Interaction Section -->
+<section class="bg-surface-container-lowest py-32 px-12 md:px-24">
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-20">
+<!-- Office Locations (Asymmetric placement) -->
+<div class="lg:col-span-4 space-y-20">
+<div>
+<span class="label-caps text-[10px] text-primary/60 mb-8 block">Regional Studios</span>
+<div class="space-y-12">
+<div>
+<h3 class="font-headline text-3xl mb-4 italic">London</h3>
+<p class="text-on-surface-variant font-body text-sm leading-loose">
+                                    Bruton Place, Mayfair<br/>
+                                    W1J 6NP, United Kingdom
+                                </p>
+<a class="text-primary text-xs label-caps mt-4 inline-block border-b border-primary/20 pb-1 hover:border-primary transition-all" href="mailto:london@estatedigital.com">london@estatedigital.com</a>
+</div>
+<div>
+<h3 class="font-headline text-3xl mb-4 italic">NYC</h3>
+<p class="text-on-surface-variant font-body text-sm leading-loose">
+                                    Crosby Street, Soho<br/>
+                                    NY 10012, United States
+                                </p>
+<a class="text-primary text-xs label-caps mt-4 inline-block border-b border-primary/20 pb-1 hover:border-primary transition-all" href="mailto:nyc@estatedigital.com">nyc@estatedigital.com</a>
+</div>
+</div>
+</div>
+<!-- Cinematic Image Wrapper -->
+<div class="relative aspect-[4/5] w-full overflow-hidden">
+<img alt="" class="object-cover w-full h-full grayscale brightness-50" data-alt="monochromatic minimalist architectural interior with sharp shadows, high contrast light hitting a concrete wall in a luxury dark office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgY6QDGsyk8FS0NlMWucASDcAp3KaGPszsd2eQMqi2xntY6PwgHu1DwiY4q8CWEBtTIey5ogFU0xQfMfSfUrlRu76RzmLwxnNmkcgZuQeUT87VXqiWcjQy07afaDz83f0GlSYE3ggwojRpAo4v3dqbsh9MTHF4ar2F_RvvvhGBdMmeXOX7CgOAqHmdURbgC_RsPO4kCTSFCyoqFvDr8zYlRdkJ3tbtA2y50_D5pUI8d4Qsn8_86NHq8-aaS8Z7q4gTY5A-laMWSmYC"/>
+<div class="absolute inset-0 bg-surface/30"></div>
+</div>
+</div>
+<!-- Minimalist Form -->
+<div class="lg:col-span-8 lg:pl-20">
+<form class="space-y-16">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+<div class="relative">
+<label class="label-caps text-[10px] text-primary mb-2 block">Name</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant py-4 px-0 focus:ring-0 focus:border-primary text-on-surface placeholder:text-surface-container-highest transition-all" placeholder="Enter your full name" type="text"/>
+</div>
+<div class="relative">
+<label class="label-caps text-[10px] text-primary mb-2 block">Company</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant py-4 px-0 focus:ring-0 focus:border-primary text-on-surface placeholder:text-surface-container-highest transition-all" placeholder="Firm or Agency" type="text"/>
+</div>
+</div>
+<div class="relative">
+<label class="label-caps text-[10px] text-primary mb-2 block">Email Address</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant py-4 px-0 focus:ring-0 focus:border-primary text-on-surface placeholder:text-surface-container-highest transition-all" placeholder="email@domain.com" type="email"/>
+</div>
+<div class="relative">
+<label class="label-caps text-[10px] text-primary mb-2 block">Project Nature</label>
+<select class="w-full bg-transparent border-0 border-b border-outline-variant py-4 px-0 focus:ring-0 focus:border-primary text-on-surface appearance-none transition-all">
+<option class="bg-surface">Architectural Visualization</option>
+<option class="bg-surface">Digital Experience</option>
+<option class="bg-surface">Brand Strategy</option>
+<option class="bg-surface">Full Service</option>
+</select>
+</div>
+<div class="relative">
+<label class="label-caps text-[10px] text-primary mb-2 block">Message</label>
+<textarea class="w-full bg-transparent border-0 border-b border-outline-variant py-4 px-0 focus:ring-0 focus:border-primary text-on-surface placeholder:text-surface-container-highest resize-none transition-all" placeholder="Tell us about your digital estate..." rows="4"></textarea>
+</div>
+<div class="pt-8">
+<button class="group flex items-center justify-between w-full md:w-auto md:min-w-[300px] bg-primary-container text-on-primary py-6 px-10 rounded-none font-label uppercase tracking-[0.3em] text-[12px] font-bold hover:bg-primary transition-all duration-500" type="submit">
+                                Send Inquiry
+                                <span class="material-symbols-outlined ml-4 group-hover:translate-x-2 transition-transform duration-300" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+</section>
+<!-- Social / Journal Section (Tonal Shift) -->
+<section class="bg-surface py-40 px-12 md:px-24">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center border-t border-outline-variant pt-20">
+<h2 class="font-headline text-2xl italic text-on-surface/50 mb-12 md:mb-0">Find us in the <span class="text-primary">details.</span></h2>
+<div class="flex flex-wrap gap-12">
+<a class="label-caps text-xs hover:text-primary transition-colors" href="#">Instagram</a>
+<a class="label-caps text-xs hover:text-primary transition-colors" href="#">LinkedIn</a>
+<a class="label-caps text-xs hover:text-primary transition-colors" href="#">Journal</a>
+<a class="label-caps text-xs hover:text-primary transition-colors" href="#">Behance</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#0E0E0E] full-width border-t border-[#E5E2E1]/10 grid grid-cols-1 md:grid-cols-3 px-20 py-24 w-full gap-12">
+<div class="space-y-8">
+<div class="text-lg font-black tracking-tighter text-[#E5E2E1]">ESTATE DIGITAL</div>
+<p class="text-[#E5E2E1]/50 text-sm max-w-xs leading-loose">
+                Architectural precision for the digital frontier. Curating experiences that define the new luxury landscape.
+            </p>
+</div>
+<div class="flex flex-col space-y-4">
+<span class="label-caps text-[10px] text-primary mb-2">Navigation</span>
+<a class="text-[#E5E2E1]/50 hover:underline decoration-[#E6C487] underline-offset-4" href="#">Journal</a>
+<a class="text-[#E5E2E1]/50 hover:underline decoration-[#E6C487] underline-offset-4" href="#">Instagram</a>
+<a class="text-[#E5E2E1]/50 hover:underline decoration-[#E6C487] underline-offset-4" href="#">LinkedIn</a>
+<a class="text-[#E5E2E1]/50 hover:underline decoration-[#E6C487] underline-offset-4" href="#">Careers</a>
+</div>
+<div class="flex flex-col justify-between items-end">
+<div class="text-right">
+<p class="text-[#E5E2E1]/50 text-xs mb-4">ESTATE DIGITAL © 2024</p>
+<p class="text-[10px] label-caps text-[#E6C487]">ARCHITECTURAL PRECISION.</p>
+</div>
+<div class="mt-12 flex space-x-8 text-[10px] label-caps text-[#E5E2E1]/30">
+<a class="hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms</a>
+</div>
+</div>
+</footer>
+</body></html>

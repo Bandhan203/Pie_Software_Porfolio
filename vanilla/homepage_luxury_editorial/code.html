@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ESTATE DIGITAL | Architectural Utility</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-surface": "#e5e2e1",
+                "on-primary": "#412d00",
+                "error-container": "#93000a",
+                "secondary-container": "#494741",
+                "on-secondary-container": "#b9b5ad",
+                "surface": "#131313",
+                "on-secondary": "#32302b",
+                "primary-fixed": "#ffdea4",
+                "on-surface-variant": "#d0c5b5",
+                "inverse-surface": "#e5e2e1",
+                "primary-container": "#c9a96e",
+                "surface-container-highest": "#353534",
+                "on-tertiary-fixed": "#1b1c1c",
+                "on-tertiary-container": "#414141",
+                "on-primary-container": "#543d0c",
+                "on-error-container": "#ffdad6",
+                "surface-variant": "#353534",
+                "on-secondary-fixed": "#1d1c17",
+                "primary-fixed-dim": "#e4c285",
+                "on-tertiary-fixed-variant": "#474747",
+                "surface-dim": "#131313",
+                "surface-container-high": "#2a2a2a",
+                "surface-container": "#201f1f",
+                "surface-bright": "#3a3939",
+                "tertiary-container": "#aeadad",
+                "on-tertiary": "#303030",
+                "tertiary-fixed-dim": "#c8c6c6",
+                "surface-tint": "#e4c285",
+                "on-primary-fixed": "#261900",
+                "tertiary-fixed": "#e4e2e1",
+                "outline-variant": "#4d463a",
+                "primary": "#e6c487",
+                "secondary-fixed-dim": "#cac6be",
+                "on-error": "#690005",
+                "on-background": "#e5e2e1",
+                "inverse-primary": "#745a27",
+                "tertiary": "#cac8c8",
+                "secondary-fixed": "#e7e2da",
+                "on-primary-fixed-variant": "#5a4312",
+                "inverse-on-surface": "#313030",
+                "surface-container-lowest": "#0e0e0e",
+                "surface-container-low": "#1c1b1b",
+                "error": "#ffb4ab",
+                "on-secondary-fixed-variant": "#494741",
+                "background": "#131313",
+                "secondary": "#cac6be",
+                "outline": "#998f81"
+            },
+            "borderRadius": {
+                "DEFAULT": "0px",
+                "lg": "0px",
+                "xl": "0px",
+                "full": "9999px"
+            },
+            "fontFamily": {
+                "headline": ["Noto Serif"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            scroll-behavior: smooth;
+        }
+        .editorial-line {
+            width: 80%;
+            height: 1px;
+            background-color: rgba(229, 226, 225, 0.2);
+        }
+    </style>
+</head>
+<body class="font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="docked full-width top-0 sticky z-50 bg-transparent backdrop-blur-xl dark:bg-surface/80">
+<div class="flex justify-between items-center w-full px-12 py-6 max-w-[1920px] mx-auto">
+<a class="text-xl tracking-tighter font-serif italic text-[#E5E2E1]" href="#">ESTATE DIGITAL</a>
+<div class="hidden md:flex gap-12">
+<a class="text-[10px] tracking-[0.2em] uppercase font-medium text-[#E6C487] border-b border-[#E6C487] pb-1 hover:text-[#E6C487] transition-colors duration-500" href="#">HOME</a>
+<a class="text-[10px] tracking-[0.2em] uppercase font-medium text-[#E5E2E1] hover:text-[#E6C487] transition-colors duration-500" href="#services">SERVICES</a>
+<a class="text-[10px] tracking-[0.2em] uppercase font-medium text-[#E5E2E1] hover:text-[#E6C487] transition-colors duration-500" href="#work">WORK</a>
+<a class="text-[10px] tracking-[0.2em] uppercase font-medium text-[#E5E2E1] hover:text-[#E6C487] transition-colors duration-500" href="#about">ABOUT</a>
+<a class="text-[10px] tracking-[0.2em] uppercase font-medium text-[#E5E2E1] hover:text-[#E6C487] transition-colors duration-500" href="#contact">CONTACT</a>
+</div>
+<div class="md:hidden">
+<span class="material-symbols-outlined text-primary cursor-pointer">menu</span>
+</div>
+</div>
+</nav>
+<!-- HERO SECTION -->
+<header class="relative h-screen flex flex-col justify-center items-center text-center px-6 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-40" data-alt="Cinematic wide shot of a modern brutalist concrete interior with dramatic shafts of light and dark moody shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAK2WT9vnjIPJ5zGWQ5LJe90TmvvaF76LUoUydtuXowwn5pbJNVlqm4uPSenrpDqffeHNAQz3xaGC06QyVCdaC4ypwCGmmhh-hhA4FQ0Ygk35Nyw32Hbcu-azeigYBpClAC3fkP00x63F8DUrHOk7Z-vzMcadmsTiejOZTHKzD8yrfh0Op7pS4T4ADJGgXaJ-cUgy1ydkTyCO6PZbvRm-OCQOPKmSu46y1y2jUt8XpVuPj2pM51St0Br3JSQ13oV8gbdlcAr-kdF5cQ"/>
+<div class="absolute inset-0 bg-gradient-to-b from-surface/20 via-surface/60 to-surface"></div>
+</div>
+<div class="relative z-10 space-y-8 max-w-5xl">
+<p class="font-label text-xs tracking-[0.4em] text-primary uppercase">CRAFTING DIGITAL EXCELLENCE</p>
+<h1 class="font-headline text-7xl md:text-9xl tracking-tighter text-on-surface">
+                ESTATE <span class="italic font-light">DIGITAL</span>
+</h1>
+<div class="w-24 h-[1px] bg-primary mx-auto my-12"></div>
+<button class="px-12 py-4 border border-outline text-primary font-label text-[10px] tracking-[0.2em] hover:bg-primary hover:text-on-primary transition-all duration-500">
+                INQUIRE NOW
+            </button>
+</div>
+<div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4">
+<span class="font-label text-[8px] tracking-widest text-on-surface/40 uppercase">Scroll to explore</span>
+<div class="w-[1px] h-12 bg-outline-variant/30 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1/2 bg-primary animate-pulse"></div>
+</div>
+</div>
+</header>
+<!-- ABOUT SECTION -->
+<section class="py-[150px] px-12 md:px-24 bg-surface max-w-[1920px] mx-auto" id="about">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-24 items-start">
+<h2 class="font-headline text-4xl md:text-6xl italic leading-tight text-on-surface">
+                Building the <span class="not-italic text-primary">Digital Estates</span> of Tomorrow.
+            </h2>
+<div class="space-y-8">
+<p class="font-body text-lg leading-relaxed text-on-surface-variant font-light">
+                    We approach software development not as a service, but as craftsmanship. Our philosophy is rooted in the precision of high-end architecture—where every line of code serves a structural purpose and every pixel contributes to a grander narrative.
+                </p>
+<p class="font-body text-lg leading-relaxed text-on-surface-variant font-light">
+                    At ESTATE DIGITAL, we curate bespoke digital experiences for brands that demand authority and permanence. We don't just build apps; we engineer legacies.
+                </p>
+<div class="pt-8">
+<a class="font-label text-xs tracking-[0.2em] text-primary underline underline-offset-8 hover:text-on-surface transition-colors" href="#">THE MONOGRAPH</a>
+</div>
+</div>
+</div>
+</section>
+<!-- SERVICES SECTION -->
+<section class="py-[150px] px-12 md:px-24 bg-surface-container-lowest" id="services">
+<div class="max-w-[1920px] mx-auto">
+<div class="mb-24">
+<p class="font-label text-xs tracking-[0.3em] text-primary mb-4 uppercase">CORE COMPETENCIES</p>
+<div class="editorial-line"></div>
+</div>
+<div class="grid grid-cols-1 gap-0">
+<!-- Service 01 -->
+<div class="group border-b border-outline-variant/20 py-16 flex flex-col md:flex-row justify-between items-center transition-all duration-500 hover:px-8">
+<div class="flex items-center gap-12">
+<span class="font-headline text-4xl text-primary/40 italic">01</span>
+<h3 class="font-headline text-4xl md:text-5xl text-on-surface">Web Dev</h3>
+</div>
+<p class="max-w-md font-body text-on-surface-variant/70 text-right hidden md:block">Architecting high-performance web ecosystems with unmatched stability and aesthetic precision.</p>
+<span class="material-symbols-outlined text-primary-container group-hover:translate-x-4 transition-transform">arrow_forward</span>
+</div>
+<!-- Service 02 -->
+<div class="group border-b border-outline-variant/20 py-16 flex flex-col md:flex-row justify-between items-center transition-all duration-500 hover:px-8">
+<div class="flex items-center gap-12">
+<span class="font-headline text-4xl text-primary/40 italic">02</span>
+<h3 class="font-headline text-4xl md:text-5xl text-on-surface">Mobile Apps</h3>
+</div>
+<p class="max-w-md font-body text-on-surface-variant/70 text-right hidden md:block">Fluid mobile experiences that extend your brand's digital estate into the palms of your users.</p>
+<span class="material-symbols-outlined text-primary-container group-hover:translate-x-4 transition-transform">arrow_forward</span>
+</div>
+<!-- Service 03 -->
+<div class="group border-b border-outline-variant/20 py-16 flex flex-col md:flex-row justify-between items-center transition-all duration-500 hover:px-8">
+<div class="flex items-center gap-12">
+<span class="font-headline text-4xl text-primary/40 italic">03</span>
+<h3 class="font-headline text-4xl md:text-5xl text-on-surface">UI/UX Design</h3>
+</div>
+<p class="max-w-md font-body text-on-surface-variant/70 text-right hidden md:block">Minimalist design systems that prioritize cognitive ease and emotional resonance.</p>
+<span class="material-symbols-outlined text-primary-container group-hover:translate-x-4 transition-transform">arrow_forward</span>
+</div>
+<!-- Service 04 -->
+<div class="group py-16 flex flex-col md:flex-row justify-between items-center transition-all duration-500 hover:px-8">
+<div class="flex items-center gap-12">
+<span class="font-headline text-4xl text-primary/40 italic">04</span>
+<h3 class="font-headline text-4xl md:text-5xl text-on-surface">SaaS</h3>
+</div>
+<p class="max-w-md font-body text-on-surface-variant/70 text-right hidden md:block">Scalable software solutions designed for global utility and architectural longevity.</p>
+<span class="material-symbols-outlined text-primary-container group-hover:translate-x-4 transition-transform">arrow_forward</span>
+</div>
+</div>
+</div>
+</section>
+<!-- PORTFOLIO SECTION -->
+<section class="py-[150px] bg-surface" id="work">
+<div class="px-12 md:px-24 mb-16">
+<h2 class="font-headline text-6xl text-on-surface">Selected <span class="italic font-light">Works</span></h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-1 px-4">
+<!-- Project 1 -->
+<div class="relative group h-[700px] overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-1000 grayscale" data-alt="Minimalist architectural photography of a black sleek building with high contrast lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBg8Lu747UsxGzAPc8xV2_Rqn0xbTsjMpSf3y7TVDbbSgzkBEImKoVIR3jWqGqMehJwuI0t8xvKM6sBCTlsetCYbygA1jOrmuknF1EcZx54m5jOJpX0c8UdZZhCi3-gsAjasR9Ge5dF9A5d5EhcHQNaHAWJmOpcniLrOqGBqTWijd8dLxjpglFGjldwbu-9W3cmna6c6NqPvoRzVHgzPqz23Icb7VggMk4vVpML1z87kwqZWZrCyv8c5yflZRlJEiC9k9iM3pnfBjmd"/>
+<div class="absolute inset-0 bg-surface/40 group-hover:bg-transparent transition-colors duration-700"></div>
+<div class="absolute bottom-12 left-12 space-y-4">
+<p class="font-label text-[10px] tracking-[0.3em] text-primary uppercase">FINTECH ECOSYSTEM</p>
+<h3 class="font-headline text-4xl text-on-surface">The Meridian Vault</h3>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="relative group h-[700px] overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-1000 grayscale" data-alt="Skyscraper glass reflection in a futuristic dark city environment at dusk" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvhNESPTvKdRgJpNfaHQGEohmNzQNoKK75AFmNbPbdyZA-9T0NU9AHDvcP2LcXkjdKWiXbLc6HSmRIpueqjM6pxTATbjBCazNBWli1f2fbYFfY3OT__HyCN49TiBERPoveBAV6IEJAO5WfipMOEDaqX_X_VuE5mlMyfPctl-taVjpKLdJvRzYkhKZbgLYT1LsKzudlUir5Xd12QDbBea34LiHWmcGtFXuQG0FISDBJZBwSqiQRDuz61bt0AVlYffxhBq6XZ0nOGNm5"/>
+<div class="absolute inset-0 bg-surface/40 group-hover:bg-transparent transition-colors duration-700"></div>
+<div class="absolute bottom-12 left-12 space-y-4">
+<p class="font-label text-[10px] tracking-[0.3em] text-primary uppercase">LUXURY HOSPITALITY</p>
+<h3 class="font-headline text-4xl text-on-surface">Aether Concierge</h3>
+</div>
+</div>
+</div>
+</section>
+<!-- PROCESS SECTION -->
+<section class="py-[150px] px-12 md:px-24 bg-surface-container-low">
+<div class="max-w-[1920px] mx-auto">
+<div class="text-center mb-32">
+<p class="font-label text-xs tracking-[0.3em] text-primary mb-4 uppercase">OUR METHODOLOGY</p>
+<h2 class="font-headline text-5xl text-on-surface">The Blueprint</h2>
+</div>
+<div class="relative">
+<div class="absolute top-4 left-0 w-full h-[1px] bg-outline-variant/30"></div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+<!-- Step 1 -->
+<div class="relative pt-12">
+<div class="absolute top-3.5 left-0 w-2 h-2 rounded-full bg-primary ring-4 ring-surface"></div>
+<span class="font-headline text-xl italic text-primary block mb-4">01. Discovery</span>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">Defining the digital landscape and aligning architectural goals with brand vision.</p>
+</div>
+<!-- Step 2 -->
+<div class="relative pt-12">
+<div class="absolute top-3.5 left-0 w-2 h-2 rounded-full bg-primary ring-4 ring-surface"></div>
+<span class="font-headline text-xl italic text-primary block mb-4">02. Design</span>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">Crafting the visual language and structural framework of the digital experience.</p>
+</div>
+<!-- Step 3 -->
+<div class="relative pt-12">
+<div class="absolute top-3.5 left-0 w-2 h-2 rounded-full bg-primary ring-4 ring-surface"></div>
+<span class="font-headline text-xl italic text-primary block mb-4">03. Build</span>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">Meticulous software engineering using premium modern technologies.</p>
+</div>
+<!-- Step 4 -->
+<div class="relative pt-12">
+<div class="absolute top-3.5 left-0 w-2 h-2 rounded-full bg-primary ring-4 ring-surface"></div>
+<span class="font-headline text-xl italic text-primary block mb-4">04. Launch</span>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">The final revealing of your digital estate to the global audience.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- TESTIMONIALS SECTION -->
+<section class="py-[150px] px-12 md:px-24 bg-surface text-center">
+<div class="max-w-4xl mx-auto space-y-12">
+<span class="material-symbols-outlined text-primary text-5xl">format_quote</span>
+<blockquote class="font-headline text-4xl md:text-5xl italic leading-tight text-on-surface">
+                "ESTATE DIGITAL transformed our vision into a functional masterpiece. Their attention to detail is more akin to luxury tailoring than software development."
+            </blockquote>
+<div>
+<p class="font-label text-xs tracking-[0.2em] text-primary uppercase">Julian Vane</p>
+<p class="font-body text-[10px] text-on-surface-variant/60 uppercase mt-1">Founder, Meridian Group</p>
+</div>
+</div>
+</section>
+<!-- TEAM SECTION -->
+<section class="py-[150px] px-12 md:px-24 bg-surface-container-lowest">
+<div class="max-w-[1920px] mx-auto">
+<div class="flex justify-between items-end mb-24">
+<h2 class="font-headline text-5xl text-on-surface">The <span class="italic font-light">Architects</span></h2>
+<p class="font-label text-xs tracking-widest text-primary uppercase pb-2">CURATED TALENT</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
+<!-- Team Member -->
+<div class="space-y-6 group">
+<div class="aspect-[4/5] bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-105" data-alt="Professional monochrome portrait of a man with serious expression in high-end studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4t9tbzL2iHznAoreS2vWUukELLm22UZgSOO9TxBLy1fOZM-KJ0LvEAP43D9etLWkdVqCk9XBeiRwlBPcy5N3lWZ0BnZ55KKS_77w_njLtTa2e1ryfRwlAplZfAW0ooMcAS2iDpqKm_Bwy_tIrAjtTatM7LgLsI4HNf3Mmuj2Yar5pdEJXLtt6Aj-pC_XMAxApsOba5yFoNF2n0SRgV1KMDcQYQi5OZJor_wsGfiI_fykImbAsD9zkn5tpFUYunV3VsbK0m0KX8vBM"/>
+</div>
+<div>
+<p class="font-headline text-lg text-on-surface italic">Adrian Thorne</p>
+<p class="font-label text-[10px] tracking-[0.2em] text-on-surface-variant/50 uppercase">PRINCIPAL ARCHITECT</p>
+</div>
+</div>
+<!-- Team Member -->
+<div class="space-y-6 group">
+<div class="aspect-[4/5] bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-105" data-alt="Professional monochrome portrait of a woman in minimalist clothing with soft dramatic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxx1dVEa3EpJYFgGQ8r0gUtFDfBLVhgLLvrlh729QJbFmckN-R9TqJLH9Wswx45NdiJnl76BtcJdaqA51eFuICFXXifzkcGd4M1hJ69bz3foR5i2AwEMrfVcK3gyNd7ekPSlAhCLnR4yagBzGV9yjhnU3_2lKaVp6KhQttkXu8wJwz7r4BjK2KN0nR_NLZmW9afvEHJ9BzL0o6vVQarWeSSxgWjErliI-HdtsB95aQAdtLc30LgMiK5lDYuo0AB_2IDH73Buo7aJs5"/>
+</div>
+<div>
+<p class="font-headline text-lg text-on-surface italic">Elena Voss</p>
+<p class="font-label text-[10px] tracking-[0.2em] text-on-surface-variant/50 uppercase">DIRECTOR OF DESIGN</p>
+</div>
+</div>
+<!-- Team Member -->
+<div class="space-y-6 group">
+<div class="aspect-[4/5] bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-105" data-alt="Professional monochrome portrait of a man looking away from camera with moody shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsz3OSd-3UT-WwGDX_8mH_7ggdksUxtdZOrBmhv3iqAyxftbWZmjYLXVcVd44gfJTvfQIT2NSMTkeW6KFuSWFv9GY5ijOnxVE6vmfN28VVNLpSMnpuGPZgOb6Zfxk-Se30WUdLQEbpuxjeQWPq5CyysWyYp-OhrjUFVvgKe2PAozNvm5ArgUFr2FAEJOEOJr3LbjUIXhiMxqmAT1i_7mBpQEMkEDi6TMaDS31aNKSRRCQyECh2KQlDxTuENyT--NLECLp_QxoiuXtG"/>
+</div>
+<div>
+<p class="font-headline text-lg text-on-surface italic">Marcus Grey</p>
+<p class="font-label text-[10px] tracking-[0.2em] text-on-surface-variant/50 uppercase">TECHNICAL LEAD</p>
+</div>
+</div>
+<!-- Team Member -->
+<div class="space-y-6 group">
+<div class="aspect-[4/5] bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-105" data-alt="Professional monochrome portrait of a woman in corporate attire with soft focus background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtoXXx1I66RcIXQzofTFKRXK8e9e3x8WjLrs1vO7qZZe5iwBdXFWco5KNYkMtrjBrqeWXHzpZFP3keQldLcQx7CwvAbRKupitonSK0JIoXY6bhEdHuHbtEll8zLrSUqX5YMIQnQcjomTMm91c0GyyNDwz0GpXh1skDLsNyBWHVlr9BrmUmc0FllDuMBZVoqDAbbpShzLlnFi4Nej5RR8FM-TscuhZG3X-N98MyO9GcgEbmW-9fmHlgWipYpDzI_IDJRidT_3Zp3zQ3"/>
+</div>
+<div>
+<p class="font-headline text-lg text-on-surface italic">Sia Cheng</p>
+<p class="font-label text-[10px] tracking-[0.2em] text-on-surface-variant/50 uppercase">STRATEGY PARTNER</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CONTACT SECTION -->
+<section class="py-[150px] px-12 md:px-24 bg-surface" id="contact">
+<div class="max-w-[1920px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-32">
+<div class="space-y-12">
+<h2 class="font-headline text-6xl text-on-surface">Start the <span class="italic font-light text-primary">Inquiry</span>.</h2>
+<p class="font-body text-xl text-on-surface-variant leading-relaxed">For those seeking to establish a lasting digital presence, our studio is ready to translate your vision into architectural reality.</p>
+<div class="space-y-8 pt-12">
+<div>
+<p class="font-label text-[10px] tracking-[0.2em] text-primary uppercase mb-2">OFFICE</p>
+<p class="font-headline text-lg text-on-surface">12 Bruton St, London W1J 6QA</p>
+</div>
+<div>
+<p class="font-label text-[10px] tracking-[0.2em] text-primary uppercase mb-2">CORRESPONDENCE</p>
+<p class="font-headline text-lg text-on-surface">studio@estatedigital.com</p>
+</div>
+</div>
+</div>
+<form class="space-y-12">
+<div class="space-y-2">
+<label class="font-label text-[10px] tracking-[0.2em] text-on-surface-variant uppercase">Full Name</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant py-4 px-0 focus:ring-0 focus:border-primary transition-colors text-on-surface" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label text-[10px] tracking-[0.2em] text-on-surface-variant uppercase">Email Address</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant py-4 px-0 focus:ring-0 focus:border-primary transition-colors text-on-surface" type="email"/>
+</div>
+<div class="space-y-2">
+<label class="font-label text-[10px] tracking-[0.2em] text-on-surface-variant uppercase">Project Inquiry</label>
+<textarea class="w-full bg-transparent border-0 border-b border-outline-variant py-4 px-0 focus:ring-0 focus:border-primary transition-colors text-on-surface" rows="4"></textarea>
+</div>
+<button class="w-full py-6 bg-primary-container text-on-primary-container font-label text-xs tracking-[0.3em] uppercase hover:bg-primary transition-all duration-500" type="submit">
+                    SEND INQUIRY
+                </button>
+</form>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-[#0E0E0E] full-width bottom-0 px-20 py-32">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-24 items-start w-full max-w-[1920px] mx-auto">
+<div class="space-y-8">
+<p class="text-lg font-serif italic text-[#E6C487]">ESTATE DIGITAL</p>
+<p class="text-[10px] tracking-widest text-[#E5E2E1]/60 uppercase leading-relaxed">
+                    © 2024 ESTATE DIGITAL. ARCHITECTURAL UTILITY.
+                </p>
+</div>
+<div class="flex flex-col gap-6">
+<a class="text-[#E5E2E1]/60 text-[10px] tracking-widest uppercase hover:text-[#E6C487] hover:underline underline-offset-8 transition-all" href="#">INSTAGRAM</a>
+<a class="text-[#E5E2E1]/60 text-[10px] tracking-widest uppercase hover:text-[#E6C487] hover:underline underline-offset-8 transition-all" href="#">LINKEDIN</a>
+<a class="text-[#E5E2E1]/60 text-[10px] tracking-widest uppercase hover:text-[#E6C487] hover:underline underline-offset-8 transition-all" href="#">TWITTER</a>
+</div>
+<div class="flex flex-col gap-6">
+<p class="text-[#C9A96E] text-[10px] tracking-widest uppercase mb-4">NAVIGATE</p>
+<a class="text-[#E5E2E1]/60 text-[10px] tracking-widest uppercase hover:text-[#E6C487] transition-all" href="#about">ABOUT</a>
+<a class="text-[#E5E2E1]/60 text-[10px] tracking-widest uppercase hover:text-[#E6C487] transition-all" href="#services">SERVICES</a>
+<a class="text-[#E5E2E1]/60 text-[10px] tracking-widest uppercase hover:text-[#E6C487] transition-all" href="#work">PORTFOLIO</a>
+</div>
+</div>
+<div class="mt-32 editorial-line mx-auto"></div>
+</footer>
+</body></html>
