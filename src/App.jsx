@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
+import { SiteProvider } from './context/SiteContext';
 
 // Pages
 import HomePage from './pages/HomePage';
@@ -19,7 +20,7 @@ const ScrollToTop = () => {
 
 const App = () => {
   return (
-    <>
+    <SiteProvider>
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<HomePage />} />
@@ -30,7 +31,7 @@ const App = () => {
         {/* Fallback */}
         <Route path="*" element={<HomePage />} />
       </Routes>
-    </>
+    </SiteProvider>
   );
 };
 

@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Estate Digital</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ag-grid-community@32.0.2/styles/ag-grid.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ag-grid-community@32.0.2/styles/ag-theme-alpine.css">
+  <script src="https://cdn.jsdelivr.net/npm/ag-grid-community@32.0.2/dist/ag-grid-community.min.noStyle.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #E6C487;
+      --primary-dark: #c9a45e;
+      --primary-light: rgba(230,196,135,0.15);
+      --surface: #0e0e0e;
+      --surface-container: #161616;
+      --surface-card: #1a1a1a;
+      --surface-bright: #222222;
+      --surface-hover: #2a2a2a;
+      --on-surface: #f0ece4;
+      --on-surface-variant: rgba(240,236,228,0.5);
+      --on-surface-muted: rgba(240,236,228,0.3);
+      --border: rgba(230,196,135,0.12);
+      --border-strong: rgba(230,196,135,0.25);
+      --success: #4caf50;
+      --success-bg: rgba(76,175,80,0.12);
+      --danger: #ef5350;
+      --danger-bg: rgba(239,83,80,0.12);
+      --warning: #ff9800;
+      --warning-bg: rgba(255,152,0,0.12);
+      --info: #42a5f5;
+      --info-bg: rgba(66,165,245,0.12);
+      --sidebar-width: 260px;
+      --header-height: 64px;
+      --radius: 8px;
+      --radius-sm: 4px;
+      --shadow: 0 2px 12px rgba(0,0,0,0.3);
+      --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--surface); color: var(--on-surface); font-family: 'Inter', system-ui, sans-serif; font-size: 13px; overflow: hidden; height: 100vh; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+    /* ── LAYOUT ── */
+    .app { display: flex; height: 100vh; }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: var(--sidebar-width); background: var(--surface-container);
+      border-right: 1px solid var(--border); display: flex; flex-direction: column;
+      flex-shrink: 0; position: fixed; height: 100vh; z-index: 100;
+    }
+    .sidebar-brand {
+      padding: 24px 20px; border-bottom: 1px solid var(--border);
+    }
+    .sidebar-brand h1 {
+      font-family: 'Noto Serif', Georgia, serif; font-size: 20px; font-style: italic;
+      color: var(--primary); font-weight: 700; letter-spacing: -0.02em;
+    }
+    .sidebar-brand .brand-sub {
+      font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--on-surface-muted); margin-top: 4px;
+    }
+    .sidebar-brand .admin-badge {
+      display: inline-block; margin-top: 10px; padding: 3px 10px;
+      background: var(--primary); color: var(--surface); font-size: 9px;
+      font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+      border-radius: 2px;
+    }
+    .sidebar-nav { flex: 1; overflow-y: auto; padding: 16px 0; }
+    .nav-group { margin-bottom: 8px; }
+    .nav-group-label {
+      padding: 8px 20px 6px; font-size: 9px; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--primary);
+      opacity: 0.6;
+    }
+    .nav-item {
+      display: flex; align-items: center; gap: 12px; padding: 10px 20px;
+      color: var(--on-surface-variant); text-decoration: none; font-size: 13px;
+      cursor: pointer; transition: all var(--transition); border: none;
+      background: none; width: 100%; text-align: left; font-family: inherit;
+      position: relative;
+    }
+    .nav-item .material-symbols-outlined { font-size: 20px; opacity: 0.7; }
+    .nav-item:hover { color: var(--on-surface); background: rgba(255,255,255,0.04); }
+    .nav-item.active {
+      color: var(--primary); background: var(--primary-light);
+    }
+    .nav-item.active::before {
+      content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+      width: 3px; height: 60%; background: var(--primary); border-radius: 0 3px 3px 0;
+    }
+    .nav-item.active .material-symbols-outlined { opacity: 1; }
+    .sidebar-footer {
+      border-top: 1px solid var(--border); padding: 12px 0;
+    }
+    .sidebar-footer .nav-item { font-size: 12px; color: var(--on-surface-muted); }
+
+    /* ── MAIN AREA ── */
+    .main-wrapper {
+      flex: 1; margin-left: var(--sidebar-width); display: flex;
+      flex-direction: column; height: 100vh; overflow: hidden;
+    }
+
+    /* ── TOP HEADER BAR ── */
+    .top-header {
+      height: var(--header-height); background: var(--surface-container);
+      border-bottom: 1px solid var(--border); display: flex;
+      align-items: center; justify-content: space-between;
+      padding: 0 28px; flex-shrink: 0;
+    }
+    .top-header-left { display: flex; align-items: center; gap: 16px; }
+    .top-header-left h2 {
+      font-family: 'Noto Serif', Georgia, serif; font-size: 22px;
+      font-style: italic; font-weight: 400; color: var(--on-surface);
+    }
+    .header-badge {
+      font-size: 10px; padding: 3px 10px; border-radius: 2px;
+      letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600;
+    }
+    .top-header-right { display: flex; align-items: center; gap: 10px; }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; cursor: pointer; transition: all var(--transition);
+      border: none; font-family: inherit; border-radius: var(--radius-sm);
+      white-space: nowrap;
+    }
+    .btn .material-symbols-outlined { font-size: 16px; }
+    .btn-primary { background: var(--primary); color: var(--surface); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #43a047; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #e53935; }
+    .btn-warning { background: var(--warning); color: var(--surface); }
+    .btn-warning:hover { background: #f57c00; }
+    .btn-outline {
+      background: transparent; border: 1px solid var(--border);
+      color: var(--on-surface-variant);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-ghost { background: transparent; color: var(--on-surface-variant); padding: 8px 12px; }
+    .btn-ghost:hover { color: var(--primary); background: var(--primary-light); }
+    .btn-sm { padding: 5px 10px; font-size: 10px; }
+
+    /* Action buttons in table */
+    .action-btn {
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px;
+      font-size: 10px; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; cursor: pointer; border: none;
+      border-radius: 3px; font-family: inherit; transition: all var(--transition);
+    }
+    .action-btn .material-symbols-outlined { font-size: 14px; }
+    .action-view { background: var(--warning-bg); color: var(--warning); }
+    .action-view:hover { background: var(--warning); color: var(--surface); }
+    .action-edit { background: var(--success-bg); color: var(--success); }
+    .action-edit:hover { background: var(--success); color: #fff; }
+    .action-delete { background: var(--danger-bg); color: var(--danger); }
+    .action-delete:hover { background: var(--danger); color: #fff; }
+
+    /* ── CONTENT AREA ── */
+    .content-area {
+      flex: 1; overflow-y: auto; padding: 24px 28px;
+      background: var(--surface);
+    }
+
+    /* ── FILTER / TOOLBAR BAR ── */
+    .toolbar {
+      background: var(--surface-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px 18px;
+      display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .toolbar-search {
+      display: flex; align-items: center; gap: 8px; background: var(--surface-bright);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 0 12px; flex: 0 1 320px; min-width: 200px;
+    }
+    .toolbar-search .material-symbols-outlined { font-size: 18px; color: var(--on-surface-muted); }
+    .toolbar-search input {
+      border: none; background: none; color: var(--on-surface); font-size: 12px;
+      padding: 8px 4px; outline: none; width: 100%; font-family: inherit;
+    }
+    .toolbar-search input::placeholder { color: var(--on-surface-muted); }
+    .toolbar-select {
+      background: var(--surface-bright); border: 1px solid var(--border);
+      color: var(--on-surface); padding: 7px 12px; font-size: 12px;
+      border-radius: var(--radius-sm); cursor: pointer; font-family: inherit;
+      outline: none; appearance: none; min-width: 120px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='rgba(240,236,228,0.4)'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 10px center;
+      padding-right: 28px;
+    }
+    .toolbar-select:focus { border-color: var(--primary); }
+    .toolbar-select option { background: var(--surface-card); color: var(--on-surface); }
+    .toolbar-spacer { flex: 1; }
+    .toolbar-info {
+      font-size: 11px; color: var(--on-surface-muted); letter-spacing: 0.05em;
+    }
+
+    /* ── ACTIVE FILTERS STRIP ── */
+    .filter-strip {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .filter-strip-label {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--primary); opacity: 0.7;
+    }
+    .filter-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--primary-light); border: 1px solid var(--border-strong);
+      color: var(--primary); padding: 4px 12px; border-radius: 3px;
+      font-size: 11px; font-weight: 500;
+    }
+    .filter-chip-remove {
+      cursor: pointer; font-size: 14px; opacity: 0.7;
+      transition: opacity var(--transition);
+    }
+    .filter-chip-remove:hover { opacity: 1; }
+    .filter-clear {
+      font-size: 10px; color: var(--danger); cursor: pointer;
+      text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600;
+      background: var(--danger-bg); border: 1px solid transparent;
+      padding: 4px 10px; border-radius: 3px; transition: all var(--transition);
+    }
+    .filter-clear:hover { border-color: var(--danger); }
+
+    /* ── DATA TABLE ── */
+    .data-table-wrapper {
+      background: var(--surface-card); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+    }
+    .data-table {
+      width: 100%; border-collapse: collapse; table-layout: auto;
+    }
+    .data-table thead th {
+      padding: 12px 14px; text-align: left; font-size: 11px;
+      font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--primary); background: var(--surface-bright);
+      border-bottom: 1px solid var(--border); white-space: nowrap;
+      cursor: pointer; user-select: none; position: relative;
+    }
+    .data-table thead th:hover { color: var(--on-surface); }
+    .data-table thead th.sorted::after {
+      content: ' ▲'; font-size: 8px; opacity: 0.6;
+    }
+    .data-table thead th.sorted.desc::after { content: ' ▼'; }
+    .data-table tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background var(--transition);
+    }
+    .data-table tbody tr:nth-child(even) { background: rgba(255,255,255,0.015); }
+    .data-table tbody tr:hover { background: rgba(230,196,135,0.04); }
+    .data-table tbody td {
+      padding: 10px 14px; font-size: 13px; color: var(--on-surface);
+      vertical-align: middle; max-width: 250px; overflow: hidden;
+      text-overflow: ellipsis; white-space: nowrap;
+    }
+    .data-table td.editable-cell {
+      cursor: text; position: relative;
+    }
+    .data-table td.editable-cell:hover { background: rgba(230,196,135,0.06); }
+    .data-table td.editable-cell.editing {
+      padding: 0; background: var(--surface-bright);
+    }
+    .data-table td.editable-cell.editing input,
+    .data-table td.editable-cell.editing textarea {
+      width: 100%; padding: 10px 14px; background: transparent;
+      border: 2px solid var(--primary); color: var(--on-surface);
+      font-size: 13px; font-family: inherit; outline: none;
+    }
+    .td-checkbox { width: 40px; text-align: center; }
+    .td-checkbox input[type="checkbox"] {
+      accent-color: var(--primary); width: 15px; height: 15px; cursor: pointer;
+    }
+    .td-sl { width: 50px; color: var(--on-surface-muted); font-weight: 500; }
+    .td-actions { white-space: nowrap; }
+    .td-actions .action-group { display: flex; gap: 6px; }
+
+    /* Status badge */
+    .status-badge {
+      display: inline-block; padding: 3px 10px; border-radius: 3px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .status-active { background: var(--success-bg); color: var(--success); }
+    .status-inactive { background: var(--danger-bg); color: var(--danger); }
+    .status-featured { background: var(--warning-bg); color: var(--warning); }
+    .status-draft { background: rgba(255,255,255,0.08); color: var(--on-surface-muted); }
+
+    /* Score circle */
+    .score-circle {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; border-radius: 50%;
+      font-size: 12px; font-weight: 700;
+    }
+
+    /* ── PAGINATION ── */
+    .pagination-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 18px; background: var(--surface-card);
+      border-top: 1px solid var(--border);
+    }
+    .pagination-info { font-size: 11px; color: var(--on-surface-muted); }
+    .pagination-controls { display: flex; align-items: center; gap: 4px; }
+    .page-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; border: 1px solid var(--border);
+      background: transparent; color: var(--on-surface-variant); cursor: pointer;
+      font-size: 12px; border-radius: var(--radius-sm);
+      transition: all var(--transition); font-family: inherit;
+    }
+    .page-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .page-btn.active { background: var(--primary); color: var(--surface); border-color: var(--primary); }
+    .page-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+    .page-size-select {
+      background: var(--surface-bright); border: 1px solid var(--border);
+      color: var(--on-surface); padding: 4px 8px; font-size: 11px;
+      border-radius: var(--radius-sm); font-family: inherit; outline: none;
+    }
+
+    /* ── DASHBOARD HOME ── */
+    .dashboard-home { display: none; }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px; margin-bottom: 28px;
+    }
+    .stat-card {
+      background: var(--surface-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; transition: all var(--transition);
+      position: relative; overflow: hidden;
+    }
+    .stat-card:hover { border-color: var(--border-strong); transform: translateY(-2px); box-shadow: var(--shadow); }
+    .stat-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 3px; background: var(--primary); opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .stat-card:hover::before { opacity: 1; }
+    .stat-card-icon {
+      display: flex; align-items: center; justify-content: center;
+      width: 40px; height: 40px; border-radius: var(--radius-sm);
+      margin-bottom: 14px;
+    }
+    .stat-card-icon .material-symbols-outlined { font-size: 22px; }
+    .stat-card-value {
+      font-family: 'Noto Serif', Georgia, serif; font-size: 32px;
+      font-weight: 700; color: var(--on-surface); line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-card-label {
+      font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--on-surface-muted); font-weight: 500;
+    }
+
+    .recent-section {
+      background: var(--surface-card); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+    }
+    .recent-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 20px; border-bottom: 1px solid var(--border);
+    }
+    .recent-header h3 {
+      font-family: 'Noto Serif', Georgia, serif; font-size: 16px;
+      font-style: italic; font-weight: 400;
+    }
+    .recent-list { padding: 8px 0; }
+    .recent-item {
+      display: flex; align-items: center; gap: 14px; padding: 10px 20px;
+      transition: background var(--transition); cursor: pointer;
+    }
+    .recent-item:hover { background: rgba(230,196,135,0.04); }
+    .recent-item-icon {
+      width: 36px; height: 36px; border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      background: var(--primary-light);
+    }
+    .recent-item-icon .material-symbols-outlined { font-size: 18px; color: var(--primary); }
+    .recent-item-text { flex: 1; }
+    .recent-item-text .title { font-size: 13px; color: var(--on-surface); font-weight: 500; }
+    .recent-item-text .meta { font-size: 11px; color: var(--on-surface-muted); margin-top: 2px; }
+
+    /* ── SETTINGS FORM ── */
+    .settings-panel { display: none; }
+    .settings-form { max-width: 700px; }
+    .settings-form .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .settings-form .form-full { grid-column: 1 / -1; }
+    .form-group { margin-bottom: 0; }
+    .form-group label {
+      font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--primary); display: block; margin-bottom: 8px; font-weight: 500;
+    }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: 10px 14px; background: var(--surface-bright);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      color: var(--on-surface); font-size: 13px; outline: none;
+      font-family: inherit; transition: border-color var(--transition);
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: var(--primary);
+    }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+
+    /* ── VIEW MODAL ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+      z-index: 500; align-items: center; justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-box {
+      background: var(--surface-card); border: 1px solid var(--border);
+      border-radius: var(--radius); width: 90%; max-width: 600px;
+      max-height: 80vh; overflow-y: auto; padding: 0;
+    }
+    .modal-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 24px; border-bottom: 1px solid var(--border);
+    }
+    .modal-header h3 {
+      font-family: 'Noto Serif', Georgia, serif; font-size: 18px;
+      font-style: italic; font-weight: 400;
+    }
+    .modal-close {
+      background: none; border: none; color: var(--on-surface-variant);
+      cursor: pointer; font-size: 22px; display: flex; transition: color var(--transition);
+    }
+    .modal-close:hover { color: var(--danger); }
+    .modal-body { padding: 24px; }
+    .modal-field { margin-bottom: 16px; }
+    .modal-field-label {
+      font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--primary); margin-bottom: 4px; font-weight: 600;
+    }
+    .modal-field-value { font-size: 13px; color: var(--on-surface); line-height: 1.6; word-break: break-word; }
+    .modal-field-value img { max-width: 100%; border-radius: var(--radius-sm); margin-top: 8px; border: 1px solid var(--border); }
+
+    /* ── EDIT MODAL ── */
+    .edit-modal-body { padding: 24px; }
+    .edit-modal-body .form-group { margin-bottom: 16px; }
+    .edit-modal-footer {
+      display: flex; justify-content: flex-end; gap: 10px;
+      padding: 16px 24px; border-top: 1px solid var(--border);
+    }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; padding: 14px 28px;
+      font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+      opacity: 0; transform: translateY(20px); transition: all 0.3s;
+      z-index: 1000; font-weight: 600; border-radius: var(--radius-sm);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.toast-success { background: var(--success); color: #fff; }
+    .toast.toast-error { background: var(--danger); color: #fff; }
+    .toast.toast-info { background: var(--primary); color: var(--surface); }
+
+    /* ── TABLE CONTAINER ── */
+    .table-panel { display: none; }
+
+    /* ── GRID FALLBACK (AG Grid) ── */
+    .grid-container { height: calc(100vh - 280px); width: 100%; display: none; }
+    .ag-theme-alpine {
+      --ag-background-color: var(--surface-card);
+      --ag-header-background-color: var(--surface-bright);
+      --ag-odd-row-background-color: rgba(255,255,255,0.015);
+      --ag-row-hover-color: rgba(230,196,135,0.04);
+      --ag-selected-row-background-color: rgba(230,196,135,0.1);
+      --ag-foreground-color: var(--on-surface);
+      --ag-secondary-foreground-color: var(--on-surface-variant);
+      --ag-header-foreground-color: var(--primary);
+      --ag-border-color: var(--border);
+      --ag-cell-horizontal-border: 1px solid var(--border);
+      --ag-input-focus-border-color: var(--primary);
+      --ag-range-selection-border-color: var(--primary);
+      --ag-checkbox-checked-color: var(--primary);
+      --ag-font-size: 13px; --ag-header-height: 44px; --ag-row-height: 42px;
+    }
+
+    /* Responsive tweak */
+    .img-thumb {
+      width: 36px; height: 36px; object-fit: cover; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--surface-bright);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- ═══ SIDEBAR ═══ -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1>Estate Digital</h1>
+        <div class="brand-sub">Content Management</div>
+        <span class="admin-badge">Super Admin</span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <button class="nav-item active" data-page="dashboard">
+            <span class="material-symbols-outlined">dashboard</span> Dashboard
+          </button>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-label">Portfolio</div>
+          <button class="nav-item" data-page="projects">
+            <span class="material-symbols-outlined">work</span> Projects
+          </button>
+          <button class="nav-item" data-page="services">
+            <span class="material-symbols-outlined">design_services</span> Services
+          </button>
+          <button class="nav-item" data-page="team">
+            <span class="material-symbols-outlined">groups</span> Team Members
+          </button>
+          <button class="nav-item" data-page="testimonials">
+            <span class="material-symbols-outlined">format_quote</span> Testimonials
+          </button>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-label">Content</div>
+          <button class="nav-item" data-page="page-content">
+            <span class="material-symbols-outlined">article</span> Page Content
+          </button>
+          <button class="nav-item" data-page="process">
+            <span class="material-symbols-outlined">timeline</span> Process Steps
+          </button>
+          <button class="nav-item" data-page="principles">
+            <span class="material-symbols-outlined">auto_awesome</span> Principles
+          </button>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-label">Contact</div>
+          <button class="nav-item" data-page="submissions">
+            <span class="material-symbols-outlined">mail</span> Submissions
+          </button>
+          <button class="nav-item" data-page="locations">
+            <span class="material-symbols-outlined">location_on</span> Locations
+          </button>
+          <button class="nav-item" data-page="nature-options">
+            <span class="material-symbols-outlined">category</span> Project Types
+          </button>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-label">Settings</div>
+          <button class="nav-item" data-page="site-settings">
+            <span class="material-symbols-outlined">settings</span> Site Settings
+          </button>
+          <button class="nav-item" data-page="nav-links">
+            <span class="material-symbols-outlined">menu</span> Navigation
+          </button>
+          <button class="nav-item" data-page="social-links">
+            <span class="material-symbols-outlined">share</span> Social Links
+          </button>
+          <button class="nav-item" data-page="footer-links">
+            <span class="material-symbols-outlined">bottom_navigation</span> Footer Links
+          </button>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="nav-item" href="/" target="_blank">
+          <span class="material-symbols-outlined">language</span> View Website
+        </a>
+        <a class="nav-item" href="/admin-dashboard/logout/">
+          <span class="material-symbols-outlined">logout</span> Logout
+        </a>
+      </div>
+    </aside>
+
+    <!-- ═══ MAIN ═══ -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="top-header-left">
+          <h2 id="page-title">Dashboard</h2>
+          <span class="header-badge" id="page-badge" style="display:none; background: var(--primary-light); color: var(--primary);"></span>
+        </div>
+        <div class="top-header-right">
+          <button class="btn btn-ghost" id="btn-refresh" onclick="refreshCurrentPage()" title="Refresh">
+            <span class="material-symbols-outlined">refresh</span> Refresh
+          </button>
+          <button class="btn btn-primary" id="btn-add" style="display:none" onclick="openAddModal()">
+            <span class="material-symbols-outlined">add</span> Add New
+          </button>
+          <button class="btn btn-danger" id="btn-export-csv" style="display:none" onclick="exportCSV()">
+            <span class="material-symbols-outlined">download</span> Export CSV
+          </button>
+          <button class="btn btn-danger btn-sm" id="btn-delete-selected" style="display:none" onclick="deleteSelectedRows()">
+            <span class="material-symbols-outlined">delete</span> Delete Selected
+          </button>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <div class="content-area">
+        <!-- DASHBOARD HOME -->
+        <div class="dashboard-home" id="dashboard-home">
+          <div class="stats-grid" id="stats-grid"></div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div class="recent-section">
+              <div class="recent-header">
+                <h3>Recent Projects</h3>
+                <button class="btn btn-ghost btn-sm" onclick="switchPage('projects')">View All</button>
+              </div>
+              <div class="recent-list" id="recent-projects"></div>
+            </div>
+            <div class="recent-section">
+              <div class="recent-header">
+                <h3>Contact Submissions</h3>
+                <button class="btn btn-ghost btn-sm" onclick="switchPage('submissions')">View All</button>
+              </div>
+              <div class="recent-list" id="recent-submissions"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TABLE PANEL -->
+        <div class="table-panel" id="table-panel">
+          <!-- Toolbar -->
+          <div class="toolbar" id="toolbar">
+            <div class="toolbar-search">
+              <span class="material-symbols-outlined">search</span>
+              <input type="text" id="search-input" placeholder="Search by any field..." oninput="onSearchInput()">
+            </div>
+            <div id="filter-selects"></div>
+            <div class="toolbar-spacer"></div>
+            <span class="toolbar-info" id="toolbar-info"></span>
+          </div>
+
+          <!-- Filter strip -->
+          <div class="filter-strip" id="filter-strip" style="display:none"></div>
+
+          <!-- Table wrapper -->
+          <div class="data-table-wrapper">
+            <div style="overflow-x: auto;">
+              <table class="data-table" id="data-table">
+                <thead id="table-head"></thead>
+                <tbody id="table-body"></tbody>
+              </table>
+            </div>
+            <!-- Pagination -->
+            <div class="pagination-bar">
+              <div class="pagination-info">
+                Page Size:
+                <select class="page-size-select" id="page-size" onchange="changePageSize()">
+                  <option value="10">10</option>
+                  <option value="20" selected>20</option>
+                  <option value="50">50</option>
+                  <option value="100">100</option>
+                </select>
+                <span id="pagination-info-text" style="margin-left: 12px;"></span>
+              </div>
+              <div class="pagination-controls" id="pagination-controls"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SETTINGS PANEL -->
+        <div class="settings-panel" id="settings-panel">
+          <form class="settings-form" id="settings-form" onsubmit="saveSettings(event)"></form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW MODAL -->
+  <div class="modal-overlay" id="view-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="view-modal-title">View Record</h3>
+        <button class="modal-close" onclick="closeModal('view-modal')">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="modal-body" id="view-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- EDIT / ADD MODAL -->
+  <div class="modal-overlay" id="edit-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="edit-modal-title">Edit Record</h3>
+        <button class="modal-close" onclick="closeModal('edit-modal')">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <form id="edit-form" onsubmit="saveEditForm(event)">
+        <div class="edit-modal-body" id="edit-modal-body"></div>
+        <div class="edit-modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('edit-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">
+            <span class="material-symbols-outlined">save</span> Save
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ═══════════════════════════════════════════════════
+    //  GLOBALS
+    // ═══════════════════════════════════════════════════
+    const CSRF = '{{ csrf_token }}';
+    const API = '/api/admin/';
+    let currentPage = 'dashboard';
+    let allRows = [];
+    let filteredRows = [];
+    let pageNum = 1;
+    let pageSize = 20;
+    let sortCol = null;
+    let sortDir = 'asc';
+    let selectedIds = new Set();
+    let editingRowId = null;
+
+    // ═══════════════════════════════════════════════════
+    //  UTILITIES
+    // ═══════════════════════════════════════════════════
+    function showToast(msg, type = 'info') {
+      const t = document.getElementById('toast');
+      t.className = 'toast toast-' + type;
+      t.innerHTML = `<span class="material-symbols-outlined" style="font-size:16px">${type === 'success' ? 'check_circle' : type === 'error' ? 'error' : 'info'}</span> ${escapeHtml(msg)}`;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    function escapeHtml(s) {
+      if (s == null) return '';
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    async function apiFetch(url, opts = {}) {
+      const res = await fetch(url, {
+        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': CSRF },
+        credentials: 'same-origin', ...opts,
+      });
+      if (!res.ok) {
+        const text = await res.text().catch(() => '');
+        throw new Error(`${res.status}: ${text.slice(0, 200)}`);
+      }
+      if (res.status === 204) return null;
+      return res.json();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    // ═══════════════════════════════════════════════════
+    //  PAGE CONFIGS
+    // ═══════════════════════════════════════════════════
+    const PAGES = {
+      projects: {
+        title: 'Projects', icon: 'work', endpoint: API + 'projects/',
+        columns: [
+          { key: 'title', label: 'Title', editable: true },
+          { key: 'category', label: 'Category', editable: true },
+          { key: 'description', label: 'Description', editable: true, long: true },
+          { key: 'image_url', label: 'Image URL', editable: true, isImage: true },
+          { key: 'grid_class', label: 'Grid Class', editable: true },
+          { key: 'order', label: 'Order', editable: true, type: 'number' },
+          { key: 'is_featured', label: 'Featured', editable: true, type: 'boolean' },
+        ],
+        defaultRow: { title: 'New Project', category: '', description: '', image_url: '', grid_class: '', order: 0, is_featured: false },
+        filters: [
+          { key: 'is_featured', label: 'Status', options: [{ val: 'all', text: 'All' }, { val: true, text: 'Featured' }, { val: false, text: 'Regular' }] },
+        ],
+      },
+      services: {
+        title: 'Services', icon: 'design_services', endpoint: API + 'services/',
+        columns: [
+          { key: 'number', label: 'No.', editable: true, width: '60px' },
+          { key: 'title', label: 'Title', editable: true },
+          { key: 'description', label: 'Description', editable: true, long: true },
+          { key: 'image_url', label: 'Image URL', editable: true, isImage: true },
+          { key: 'order', label: 'Order', editable: true, type: 'number' },
+          { key: 'is_active', label: 'Active', editable: true, type: 'boolean' },
+        ],
+        defaultRow: { number: '05', title: 'New Service', description: '', image_url: '', order: 0, is_active: true },
+        filters: [
+          { key: 'is_active', label: 'Status', options: [{ val: 'all', text: 'All' }, { val: true, text: 'Active' }, { val: false, text: 'Inactive' }] },
+        ],
+      },
+      team: {
+        title: 'Team Members', icon: 'groups', endpoint: API + 'team-members/',
+        columns: [
+          { key: 'name', label: 'Name', editable: true },
+          { key: 'role', label: 'Role', editable: true },
+          { key: 'description', label: 'Description', editable: true, long: true },
+          { key: 'image_url', label: 'Image', editable: true, isImage: true },
+          { key: 'order', label: 'Order', editable: true, type: 'number' },
+          { key: 'is_active', label: 'Active', editable: true, type: 'boolean' },
+        ],
+        defaultRow: { name: 'New Member', role: '', description: '', image_url: '', order: 0, is_active: true },
+      },
+      testimonials: {
+        title: 'Testimonials', icon: 'format_quote', endpoint: API + 'testimonials/',
+        columns: [
+          { key: 'author_name', label: 'Author', editable: true },
+          { key: 'author_role', label: 'Role', editable: true },
+          { key: 'author_company', label: 'Company', editable: true },
+          { key: 'quote', label: 'Quote', editable: true, long: true },
+          { key: 'is_featured', label: 'Featured', editable: true, type: 'boolean' },
+          { key: 'order', label: 'Order', editable: true, type: 'number' },
+        ],
+        defaultRow: { quote: '', author_name: '', author_role: '', author_company: '', is_featured: false, order: 0 },
+      },
+      process: {
+        title: 'Process Steps', icon: 'timeline', endpoint: API + 'process-steps/',
+        columns: [
+          { key: 'icon_name', label: 'Icon', editable: true },
+          { key: 'title', label: 'Title', editable: true },
+          { key: 'description', label: 'Description', editable: true, long: true },
+          { key: 'order', label: 'Order', editable: true, type: 'number' },
+        ],
+        defaultRow: { icon_name: 'star', title: 'New Step', description: '', order: 0 },
+      },
+      principles: {
+        title: 'Estate Principles', icon: 'auto_awesome', endpoint: API + 'estate-principles/',
+        columns: [
+          { key: 'label', label: 'Label', editable: true },
+          { key: 'description', label: 'Description', editable: true, long: true },
+          { key: 'order', label: 'Order', editable: true, type: 'number' },
+        ],
+        defaultRow: { label: 'New Principle', description: '', order: 0 },
+      },
+      'page-content': {
+        title: 'Page Content', icon: 'article', endpoint: API + 'page-content/',
+        columns: [
+          { key: 'page_slug', label: 'Page', editable: true },
+          { key: 'section_key', label: 'Section', editable: true },
+          { key: 'label', label: 'Label', editable: true },
+          { key: 'title', label: 'Title', editable: true },
+          { key: 'description', label: 'Description', editable: true, long: true },
+          { key: 'cta_text', label: 'CTA Text', editable: true },
+          { key: 'order', label: 'Order', editable: true, type: 'number' },
+        ],
+        defaultRow: { page_slug: 'home', section_key: 'new', label: '', title: '', subtitle: '', description: '', content_text: '', image_url: '', cta_text: '', cta_link: '', order: 0 },
+        filters: [
+          { key: 'page_slug', label: 'Page', options: [{ val: 'all', text: 'All Pages' }, { val: 'home', text: 'Home' }, { val: 'about', text: 'About' }, { val: 'services', text: 'Services' }, { val: 'work', text: 'Work' }, { val: 'contact', text: 'Contact' }] },
+        ],
+      },
+      locations: {
+        title: 'Office Locations', icon: 'location_on', endpoint: API + 'office-locations/',
+        columns: [
+          { key: 'city', label: 'City', editable: true },
+          { key: 'address_line1', label: 'Address 1', editable: true },
+          { key: 'address_line2', label: 'Address 2', editable: true },
+          { key: 'email', label: 'Email', editable: true },
+          { key: 'phone', label: 'Phone', editable: true },
+          { key: 'order', label: 'Order', editable: true, type: 'number' },
+        ],
+        defaultRow: { city: 'New City', address_line1: '', address_line2: '', email: '', phone: '', order: 0 },
+      },
+      'nature-options': {
+        title: 'Project Nature Options', icon: 'category', endpoint: API + 'project-nature-options/',
+        columns: [
+          { key: 'label', label: 'Label', editable: true },
+          { key: 'order', label: 'Order', editable: true, type: 'number' },
+          { key: 'is_active', label: 'Active', editable: true, type: 'boolean' },
+        ],
+        defaultRow: { label: 'New Option', order: 0, is_active: true },
+      },
+      submissions: {
+        title: 'Contact Submissions', icon: 'mail', endpoint: API + 'contact-submissions/',
+        columns: [
+          { key: 'name', label: 'Name' },
+          { key: 'company', label: 'Company' },
+          { key: 'email', label: 'Email' },
+          { key: 'project_nature', label: 'Project Type' },
+          { key: 'message', label: 'Message', long: true },
+          { key: 'is_read', label: 'Read', type: 'boolean' },
+          { key: 'created_at', label: 'Date' },
+        ],
+        defaultRow: null,
+      },
+      'nav-links': {
+        title: 'Navigation Links', icon: 'menu', endpoint: API + 'nav-links/',
+        columns: [
+          { key: 'label', label: 'Label', editable: true },
+          { key: 'path', label: 'Path', editable: true },
+          { key: 'order', label: 'Order', editable: true, type: 'number' },
+          { key: 'is_active', label: 'Active', editable: true, type: 'boolean' },
+        ],
+        defaultRow: { label: 'New Link', path: '/', order: 0, is_active: true },
+      },
+      'social-links': {
+        title: 'Social Links', icon: 'share', endpoint: API + 'social-links/',
+        columns: [
+          { key: 'name', label: 'Name', editable: true },
+          { key: 'url', label: 'URL', editable: true },
+          { key: 'icon', label: 'Icon', editable: true },
+          { key: 'order', label: 'Order', editable: true, type: 'number' },
+        ],
+        defaultRow: { name: 'New Social', url: '#', icon: '', order: 0 },
+      },
+      'footer-links': {
+        title: 'Footer Links', icon: 'bottom_navigation', endpoint: API + 'footer-links/',
+        columns: [
+          { key: 'category_name', label: 'Category' },
+          { key: 'label', label: 'Label', editable: true },
+          { key: 'path', label: 'Path', editable: true },
+          { key: 'order', label: 'Order', editable: true, type: 'number' },
+        ],
+        defaultRow: { category: 1, label: 'New Link', path: '#', order: 0 },
+      },
+    };
+
+    // ═══════════════════════════════════════════════════
+    //  NAVIGATION
+    // ═══════════════════════════════════════════════════
+    document.querySelectorAll('.nav-item[data-page]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        switchPage(btn.dataset.page);
+      });
+    });
+
+    function switchPage(page) {
+      currentPage = page;
+      selectedIds.clear();
+      pageNum = 1;
+      sortCol = null;
+      document.getElementById('search-input').value = '';
+
+      const isDash = page === 'dashboard';
+      const isSettings = page === 'site-settings';
+      const isTable = !isDash && !isSettings;
+      const config = PAGES[page];
+
+      document.getElementById('dashboard-home').style.display = isDash ? 'block' : 'none';
+      document.getElementById('table-panel').style.display = isTable ? 'block' : 'none';
+      document.getElementById('settings-panel').style.display = isSettings ? 'block' : 'none';
+
+      document.getElementById('btn-add').style.display = (isTable && config?.defaultRow) ? 'inline-flex' : 'none';
+      document.getElementById('btn-export-csv').style.display = isTable ? 'inline-flex' : 'none';
+      document.getElementById('btn-delete-selected').style.display = 'none';
+
+      if (isDash) {
+        document.getElementById('page-title').textContent = 'Dashboard';
+        document.getElementById('page-badge').style.display = 'none';
+        loadDashboard();
+      } else if (isSettings) {
+        document.getElementById('page-title').textContent = 'Site Settings';
+        document.getElementById('page-badge').style.display = 'none';
+        loadSiteSettings();
+      } else {
+        document.getElementById('page-title').textContent = config.title;
+        document.getElementById('page-badge').style.display = 'none';
+        buildFilterSelects(config);
+        loadTableData(config);
+      }
+
+      // highlight nav
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      const navBtn = document.querySelector(`.nav-item[data-page="${page}"]`);
+      if (navBtn) navBtn.classList.add('active');
+    }
+
+    // ═══════════════════════════════════════════════════
+    //  DASHBOARD HOME
+    // ═══════════════════════════════════════════════════
+    async function loadDashboard() {
+      const urls = {
+        projects: API + 'projects/',
+        services: API + 'services/',
+        team: API + 'team-members/',
+        submissions: API + 'contact-submissions/',
+        pages: API + 'page-content/',
+        testimonials: API + 'testimonials/',
+      };
+
+      const results = {};
+      await Promise.all(Object.entries(urls).map(async ([k, u]) => {
+        try {
+          const d = await apiFetch(u);
+          results[k] = Array.isArray(d) ? d : (d.results || []);
+        } catch { results[k] = []; }
+      }));
+
+      const stats = [
+        { label: 'Total Projects', value: results.projects.length, icon: 'work', color: 'var(--primary)', bg: 'var(--primary-light)' },
+        { label: 'Active Services', value: results.services.length, icon: 'design_services', color: 'var(--success)', bg: 'var(--success-bg)' },
+        { label: 'Team Members', value: results.team.length, icon: 'groups', color: 'var(--info)', bg: 'var(--info-bg)' },
+        { label: 'Submissions', value: results.submissions.length, icon: 'mail', color: 'var(--warning)', bg: 'var(--warning-bg)' },
+        { label: 'Testimonials', value: results.testimonials.length, icon: 'format_quote', color: 'var(--info)', bg: 'var(--info-bg)' },
+        { label: 'Page Sections', value: results.pages.length, icon: 'article', color: 'var(--primary)', bg: 'var(--primary-light)' },
+      ];
+
+      document.getElementById('stats-grid').innerHTML = stats.map(s => `
+        <div class="stat-card">
+          <div class="stat-card-icon" style="background: ${s.bg};">
+            <span class="material-symbols-outlined" style="color: ${s.color};">${s.icon}</span>
+          </div>
+          <div class="stat-card-value">${s.value}</div>
+          <div class="stat-card-label">${s.label}</div>
+        </div>
+      `).join('');
+
+      // Recent projects
+      document.getElementById('recent-projects').innerHTML = results.projects.slice(0, 5).map(p => `
+        <div class="recent-item" onclick="switchPage('projects')">
+          <div class="recent-item-icon"><span class="material-symbols-outlined">work</span></div>
+          <div class="recent-item-text">
+            <div class="title">${escapeHtml(p.title)}</div>
+            <div class="meta">${escapeHtml(p.category || 'No category')} ${p.is_featured ? '· Featured' : ''}</div>
+          </div>
+          ${p.is_featured ? '<span class="status-badge status-featured">Featured</span>' : '<span class="status-badge status-active">Active</span>'}
+        </div>
+      `).join('') || '<div style="padding:20px;color:var(--on-surface-muted);font-size:12px;">No projects yet</div>';
+
+      // Recent submissions
+      document.getElementById('recent-submissions').innerHTML = results.submissions.slice(0, 5).map(s => `
+        <div class="recent-item" onclick="switchPage('submissions')">
+          <div class="recent-item-icon"><span class="material-symbols-outlined">person</span></div>
+          <div class="recent-item-text">
+            <div class="title">${escapeHtml(s.name || 'Unknown')}</div>
+            <div class="meta">${escapeHtml(s.email || '')} · ${escapeHtml(s.project_nature || '')}</div>
+          </div>
+        </div>
+      `).join('') || '<div style="padding:20px;color:var(--on-surface-muted);font-size:12px;">No submissions yet</div>';
+    }
+
+    // ═══════════════════════════════════════════════════
+    //  FILTER SELECTS
+    // ═══════════════════════════════════════════════════
+    let activeFilters = {};
+
+    function buildFilterSelects(config) {
+      activeFilters = {};
+      const container = document.getElementById('filter-selects');
+      if (!config.filters || !config.filters.length) { container.innerHTML = ''; return; }
+      container.innerHTML = config.filters.map(f => {
+        const opts = f.options.map(o => `<option value="${o.val}">${o.text}</option>`).join('');
+        return `<select class="toolbar-select" data-filter-key="${f.key}" onchange="onFilterChange(this)">${opts}</select>`;
+      }).join('');
+      document.getElementById('filter-strip').style.display = 'none';
+    }
+
+    function onFilterChange(sel) {
+      const key = sel.dataset.filterKey;
+      const val = sel.value;
+      if (val === 'all') { delete activeFilters[key]; }
+      else { activeFilters[key] = val; }
+      applyFiltersAndRender();
+      updateFilterStrip();
+    }
+
+    function updateFilterStrip() {
+      const strip = document.getElementById('filter-strip');
+      const keys = Object.keys(activeFilters);
+      if (!keys.length) { strip.style.display = 'none'; return; }
+      strip.style.display = 'flex';
+      strip.innerHTML = '<span class="filter-strip-label">Active Filters:</span>' +
+        keys.map(k => `<span class="filter-chip">${escapeHtml(k)}: ${escapeHtml(activeFilters[k])} <span class="filter-chip-remove material-symbols-outlined" onclick="clearFilter('${k}')">close</span></span>`).join('') +
+        '<button class="filter-clear" onclick="clearAllFilters()">Clear All</button>';
+    }
+
+    function clearFilter(key) {
+      delete activeFilters[key];
+      const sel = document.querySelector(`[data-filter-key="${key}"]`);
+      if (sel) sel.value = 'all';
+      applyFiltersAndRender();
+      updateFilterStrip();
+    }
+
+    function clearAllFilters() {
+      activeFilters = {};
+      document.querySelectorAll('.toolbar-select').forEach(s => s.value = 'all');
+      applyFiltersAndRender();
+      updateFilterStrip();
+    }
+
+    // ═══════════════════════════════════════════════════
+    //  TABLE DATA LOADING
+    // ═══════════════════════════════════════════════════
+    async function loadTableData(config) {
+      try {
+        const data = await apiFetch(config.endpoint);
+        allRows = Array.isArray(data) ? data : (data.results || []);
+      } catch (e) {
+        allRows = [];
+        showToast('Failed to load data: ' + e.message, 'error');
+      }
+      applyFiltersAndRender();
+    }
+
+    function applyFiltersAndRender() {
+      const search = document.getElementById('search-input').value.toLowerCase().trim();
+      const config = PAGES[currentPage];
+      if (!config) return;
+
+      filteredRows = allRows.filter(row => {
+        // search filter
+        if (search) {
+          const match = config.columns.some(c => String(row[c.key] || '').toLowerCase().includes(search));
+          if (!match) return false;
+        }
+        // dropdown filters
+        for (const [key, val] of Object.entries(activeFilters)) {
+          const rowVal = row[key];
+          if (String(rowVal) !== String(val)) return false;
+        }
+        return true;
+      });
+
+      // sort
+      if (sortCol) {
+        filteredRows.sort((a, b) => {
+          let va = a[sortCol] ?? '', vb = b[sortCol] ?? '';
+          if (typeof va === 'number' && typeof vb === 'number') return sortDir === 'asc' ? va - vb : vb - va;
+          va = String(va).toLowerCase(); vb = String(vb).toLowerCase();
+          return sortDir === 'asc' ? va.localeCompare(vb) : vb.localeCompare(va);
+        });
+      }
+
+      renderTable();
+    }
+
+    function onSearchInput() {
+      pageNum = 1;
+      applyFiltersAndRender();
+    }
+
+    // ═══════════════════════════════════════════════════
+    //  TABLE RENDERING
+    // ═══════════════════════════════════════════════════
+    function renderTable() {
+      const config = PAGES[currentPage];
+      if (!config) return;
+
+      const total = filteredRows.length;
+      const totalPages = Math.max(1, Math.ceil(total / pageSize));
+      if (pageNum > totalPages) pageNum = totalPages;
+      const start = (pageNum - 1) * pageSize;
+      const pageRows = filteredRows.slice(start, start + pageSize);
+
+      // Header
+      const thead = document.getElementById('table-head');
+      thead.innerHTML = `<tr>
+        <th class="td-checkbox"><input type="checkbox" onchange="toggleSelectAll(this)" ${selectedIds.size === pageRows.length && pageRows.length ? 'checked' : ''}></th>
+        <th class="td-sl">SL</th>
+        ${config.columns.map(c => {
+          const sorted = sortCol === c.key;
+          const cls = sorted ? (sortDir === 'asc' ? 'sorted' : 'sorted desc') : '';
+          return `<th class="${cls}" onclick="onSort('${c.key}')" ${c.width ? `style="width:${c.width}"` : ''}>${escapeHtml(c.label)}</th>`;
+        }).join('')}
+        <th>Actions</th>
+      </tr>`;
+
+      // Body
+      const tbody = document.getElementById('table-body');
+      tbody.innerHTML = pageRows.map((row, i) => {
+        const sl = start + i + 1;
+        const checked = selectedIds.has(row.id) ? 'checked' : '';
+        return `<tr data-id="${row.id}">
+          <td class="td-checkbox"><input type="checkbox" ${checked} onchange="toggleRowSelect(${row.id}, this)"></td>
+          <td class="td-sl">${sl}</td>
+          ${config.columns.map(c => {
+            const val = row[c.key];
+            if (c.type === 'boolean') {
+              const badge = val ? '<span class="status-badge status-active">Yes</span>' : '<span class="status-badge status-inactive">No</span>';
+              return `<td>${badge}</td>`;
+            }
+            if (c.isImage && val) {
+              return `<td><img class="img-thumb" src="${escapeHtml(val)}" alt="" onerror="this.style.display='none'"></td>`;
+            }
+            const display = c.long ? (String(val || '').slice(0, 60) + (String(val || '').length > 60 ? '...' : '')) : escapeHtml(val);
+            return `<td title="${escapeHtml(val)}">${display}</td>`;
+          }).join('')}
+          <td class="td-actions">
+            <div class="action-group">
+              <button class="action-btn action-view" onclick="viewRow(${row.id})"><span class="material-symbols-outlined">visibility</span> View</button>
+              ${config.defaultRow !== null ? `<button class="action-btn action-edit" onclick="editRow(${row.id})"><span class="material-symbols-outlined">edit</span> Edit</button>` : ''}
+              ${config.defaultRow !== null ? `<button class="action-btn action-delete" onclick="deleteSingleRow(${row.id})"><span class="material-symbols-outlined">delete</span> Delete</button>` : ''}
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
+
+      if (!pageRows.length) {
+        tbody.innerHTML = `<tr><td colspan="${config.columns.length + 3}" style="text-align:center;padding:40px;color:var(--on-surface-muted);">No records found</td></tr>`;
+      }
+
+      // Info
+      document.getElementById('toolbar-info').textContent = `${total} record(s) found`;
+      document.getElementById('pagination-info-text').textContent = `${start + 1} to ${Math.min(start + pageSize, total)} of ${total}`;
+
+      // Badge
+      const badge = document.getElementById('page-badge');
+      badge.textContent = `${total} Records`;
+      badge.style.display = 'inline-block';
+
+      // Pagination
+      renderPagination(totalPages);
+
+      // Delete selected visibility
+      document.getElementById('btn-delete-selected').style.display = selectedIds.size ? 'inline-flex' : 'none';
+    }
+
+    function renderPagination(totalPages) {
+      const c = document.getElementById('pagination-controls');
+      let html = '';
+      html += `<button class="page-btn" onclick="goPage(1)" ${pageNum === 1 ? 'disabled' : ''}><span class="material-symbols-outlined" style="font-size:14px">first_page</span></button>`;
+      html += `<button class="page-btn" onclick="goPage(${pageNum - 1})" ${pageNum === 1 ? 'disabled' : ''}><span class="material-symbols-outlined" style="font-size:14px">chevron_left</span></button>`;
+
+      const maxBtns = 5;
+      let startP = Math.max(1, pageNum - Math.floor(maxBtns / 2));
+      let endP = Math.min(totalPages, startP + maxBtns - 1);
+      if (endP - startP < maxBtns - 1) startP = Math.max(1, endP - maxBtns + 1);
+
+      for (let p = startP; p <= endP; p++) {
+        html += `<button class="page-btn ${p === pageNum ? 'active' : ''}" onclick="goPage(${p})">${p}</button>`;
+      }
+
+      html += `<button class="page-btn" onclick="goPage(${pageNum + 1})" ${pageNum === totalPages ? 'disabled' : ''}><span class="material-symbols-outlined" style="font-size:14px">chevron_right</span></button>`;
+      html += `<button class="page-btn" onclick="goPage(${totalPages})" ${pageNum === totalPages ? 'disabled' : ''}><span class="material-symbols-outlined" style="font-size:14px">last_page</span></button>`;
+      c.innerHTML = html;
+    }
+
+    function goPage(p) { pageNum = p; renderTable(); }
+    function changePageSize() {
+      pageSize = parseInt(document.getElementById('page-size').value);
+      pageNum = 1;
+      renderTable();
+    }
+
+    function onSort(key) {
+      if (sortCol === key) { sortDir = sortDir === 'asc' ? 'desc' : 'asc'; }
+      else { sortCol = key; sortDir = 'asc'; }
+      applyFiltersAndRender();
+    }
+
+    // ═══════════════════════════════════════════════════
+    //  ROW SELECTION
+    // ═══════════════════════════════════════════════════
+    function toggleRowSelect(id, cb) {
+      if (cb.checked) selectedIds.add(id);
+      else selectedIds.delete(id);
+      document.getElementById('btn-delete-selected').style.display = selectedIds.size ? 'inline-flex' : 'none';
+    }
+
+    function toggleSelectAll(cb) {
+      const start = (pageNum - 1) * pageSize;
+      const pageRows = filteredRows.slice(start, start + pageSize);
+      pageRows.forEach(r => { if (cb.checked) selectedIds.add(r.id); else selectedIds.delete(r.id); });
+      renderTable();
+    }
+
+    // ═══════════════════════════════════════════════════
+    //  VIEW MODAL
+    // ═══════════════════════════════════════════════════
+    function viewRow(id) {
+      const config = PAGES[currentPage];
+      const row = allRows.find(r => r.id === id);
+      if (!row) return;
+      document.getElementById('view-modal-title').textContent = config.title + ' #' + id;
+      const body = document.getElementById('view-modal-body');
+      body.innerHTML = config.columns.map(c => {
+        const val = row[c.key];
+        let display = '';
+        if (c.type === 'boolean') {
+          display = val ? '<span class="status-badge status-active">Yes</span>' : '<span class="status-badge status-inactive">No</span>';
+        } else if (c.isImage && val) {
+          display = `<img src="${escapeHtml(val)}" style="max-width:100%;border-radius:4px;border:1px solid var(--border);max-height:200px;">`;
+        } else {
+          display = escapeHtml(val) || '<span style="color:var(--on-surface-muted);">—</span>';
+        }
+        return `<div class="modal-field"><div class="modal-field-label">${escapeHtml(c.label)}</div><div class="modal-field-value">${display}</div></div>`;
+      }).join('');
+      document.getElementById('view-modal').classList.add('active');
+    }
+
+    // ═══════════════════════════════════════════════════
+    //  EDIT MODAL
+    // ═══════════════════════════════════════════════════
+    function editRow(id) {
+      const config = PAGES[currentPage];
+      const row = allRows.find(r => r.id === id);
+      if (!row) return;
+      editingRowId = id;
+      document.getElementById('edit-modal-title').textContent = 'Edit ' + config.title + ' #' + id;
+      buildEditForm(config, row);
+      document.getElementById('edit-modal').classList.add('active');
+    }
+
+    function openAddModal() {
+      const config = PAGES[currentPage];
+      if (!config?.defaultRow) return;
+      editingRowId = null;
+      document.getElementById('edit-modal-title').textContent = 'Add ' + config.title;
+      buildEditForm(config, { ...config.defaultRow });
+      document.getElementById('edit-modal').classList.add('active');
+    }
+
+    function buildEditForm(config, data) {
+      const body = document.getElementById('edit-modal-body');
+      body.innerHTML = config.columns.filter(c => c.editable).map(c => {
+        const val = data[c.key] ?? '';
+        if (c.type === 'boolean') {
+          return `<div class="form-group"><label>${escapeHtml(c.label)}</label><select name="${c.key}" class="form-group"><option value="true" ${val ? 'selected' : ''}>Yes</option><option value="false" ${!val ? 'selected' : ''}>No</option></select></div>`;
+        }
+        if (c.long) {
+          return `<div class="form-group"><label>${escapeHtml(c.label)}</label><textarea name="${c.key}" rows="3">${escapeHtml(val)}</textarea></div>`;
+        }
+        const inputType = c.type === 'number' ? 'number' : 'text';
+        return `<div class="form-group"><label>${escapeHtml(c.label)}</label><input name="${c.key}" type="${inputType}" value="${escapeHtml(val)}"></div>`;
+      }).join('');
+    }
+
+    async function saveEditForm(e) {
+      e.preventDefault();
+      const config = PAGES[currentPage];
+      const formData = {};
+      new FormData(e.target).forEach((v, k) => {
+        const col = config.columns.find(c => c.key === k);
+        if (col?.type === 'boolean') formData[k] = v === 'true';
+        else if (col?.type === 'number') formData[k] = parseInt(v) || 0;
+        else formData[k] = v;
+      });
+
+      try {
+        if (editingRowId) {
+          await apiFetch(`${config.endpoint}${editingRowId}/`, { method: 'PATCH', body: JSON.stringify(formData) });
+          showToast('Updated successfully', 'success');
+        } else {
+          await apiFetch(config.endpoint, { method: 'POST', body: JSON.stringify(formData) });
+          showToast('Created successfully', 'success');
+        }
+        closeModal('edit-modal');
+        loadTableData(config);
+      } catch (err) {
+        showToast('Save failed: ' + err.message, 'error');
+      }
+    }
+
+    // ═══════════════════════════════════════════════════
+    //  DELETE
+    // ═══════════════════════════════════════════════════
+    async function deleteSingleRow(id) {
+      if (!confirm('Are you sure you want to delete this record?')) return;
+      const config = PAGES[currentPage];
+      try {
+        await apiFetch(`${config.endpoint}${id}/`, { method: 'DELETE' });
+        allRows = allRows.filter(r => r.id !== id);
+        selectedIds.delete(id);
+        applyFiltersAndRender();
+        showToast('Deleted successfully', 'success');
+      } catch (err) {
+        showToast('Delete failed: ' + err.message, 'error');
+      }
+    }
+
+    async function deleteSelectedRows() {
+      const count = selectedIds.size;
+      if (!count) return;
+      if (!confirm(`Delete ${count} selected record(s)?`)) return;
+      const config = PAGES[currentPage];
+      let failed = 0;
+      for (const id of selectedIds) {
+        try { await apiFetch(`${config.endpoint}${id}/`, { method: 'DELETE' }); }
+        catch { failed++; }
+      }
+      allRows = allRows.filter(r => !selectedIds.has(r.id));
+      selectedIds.clear();
+      applyFiltersAndRender();
+      showToast(`${count - failed} deleted${failed ? `, ${failed} failed` : ''}`, failed ? 'error' : 'success');
+    }
+
+    // ═══════════════════════════════════════════════════
+    //  EXPORT CSV
+    // ═══════════════════════════════════════════════════
+    function exportCSV() {
+      const config = PAGES[currentPage];
+      if (!config || !filteredRows.length) return;
+      const headers = config.columns.map(c => c.label);
+      const rows = filteredRows.map(r => config.columns.map(c => {
+        let v = r[c.key] ?? '';
+        v = String(v).replace(/"/g, '""');
+        return `"${v}"`;
+      }));
+      const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `${currentPage}_export.csv`;
+      a.click(); URL.revokeObjectURL(url);
+      showToast('CSV exported', 'success');
+    }
+
+    // ═══════════════════════════════════════════════════
+    //  SITE SETTINGS
+    // ═══════════════════════════════════════════════════
+    async function loadSiteSettings() {
+      try {
+        const data = await apiFetch('/api/admin/site-settings/');
+        const fields = [
+          { key: 'brand_name', label: 'Brand Name' },
+          { key: 'tagline', label: 'Tagline' },
+          { key: 'email', label: 'Email Address' },
+          { key: 'description', label: 'Description', long: true },
+          { key: 'copyright_text', label: 'Copyright Text' },
+          { key: 'meta_title', label: 'Meta Title' },
+          { key: 'meta_description', label: 'Meta Description', long: true },
+        ];
+        let html = '<div class="form-grid">';
+        fields.forEach(f => {
+          const cls = f.long ? 'form-full' : '';
+          const val = data[f.key] || '';
+          html += `<div class="form-group ${cls}"><label>${f.label}</label>`;
+          if (f.long) html += `<textarea name="${f.key}" rows="3">${escapeHtml(val)}</textarea>`;
+          else html += `<input name="${f.key}" value="${escapeHtml(val)}">`;
+          html += '</div>';
+        });
+        html += '</div><div style="margin-top:24px;"><button type="submit" class="btn btn-primary"><span class="material-symbols-outlined">save</span> Save Settings</button></div>';
+        document.getElementById('settings-form').innerHTML = html;
+      } catch (err) {
+        showToast('Failed to load settings: ' + err.message, 'error');
+      }
+    }
+
+    async function saveSettings(e) {
+      e.preventDefault();
+      const data = {};
+      new FormData(e.target).forEach((v, k) => data[k] = v);
+      try {
+        await apiFetch('/api/admin/site-settings/', { method: 'PUT', body: JSON.stringify(data) });
+        showToast('Settings saved', 'success');
+      } catch (err) {
+        showToast('Save failed: ' + err.message, 'error');
+      }
+    }
+
+    // ═══════════════════════════════════════════════════
+    //  REFRESH
+    // ═══════════════════════════════════════════════════
+    function refreshCurrentPage() {
+      switchPage(currentPage);
+      showToast('Refreshed', 'info');
+    }
+
+    // ═══════════════════════════════════════════════════
+    //  INIT
+    // ═══════════════════════════════════════════════════
+    switchPage('dashboard');
+  </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | Estate Digital</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #0e0e0e; color: #f0ece4; font-family: 'Inter', system-ui, sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+    .login-card {
+      background: #1a1a1a; border: 1px solid rgba(230,196,135,0.12);
+      border-radius: 8px; padding: 48px; width: 100%; max-width: 420px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    }
+    .login-icon {
+      width: 56px; height: 56px; border-radius: 8px;
+      background: rgba(230,196,135,0.12); display: flex;
+      align-items: center; justify-content: center; margin-bottom: 24px;
+    }
+    .login-icon .material-symbols-outlined { font-size: 28px; color: #E6C487; }
+    h1 { font-size: 26px; font-style: italic; color: #E6C487; margin-bottom: 4px; font-family: 'Noto Serif', Georgia, serif; font-weight: 700; }
+    .subtitle { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(240,236,228,0.3); margin-bottom: 36px; }
+    label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: #E6C487; display: block; margin-bottom: 8px; font-weight: 500; }
+    input {
+      width: 100%; padding: 12px 14px; background: #222; border: 1px solid rgba(230,196,135,0.12);
+      border-radius: 4px; color: #f0ece4; font-size: 14px; outline: none;
+      margin-bottom: 20px; transition: border-color 0.2s; font-family: inherit;
+    }
+    input:focus { border-color: #E6C487; }
+    input::placeholder { color: rgba(240,236,228,0.25); }
+    button {
+      width: 100%; padding: 14px; background: #E6C487; color: #0e0e0e;
+      border: none; font-size: 11px; letter-spacing: 0.2em;
+      text-transform: uppercase; cursor: pointer; transition: all 0.2s;
+      font-weight: 700; border-radius: 4px; font-family: inherit;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    button:hover { background: #c9a45e; }
+    .error {
+      color: #ef5350; font-size: 12px; margin-bottom: 16px;
+      background: rgba(239,83,80,0.1); border: 1px solid rgba(239,83,80,0.2);
+      padding: 10px 14px; border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <div class="login-icon"><span class="material-symbols-outlined">lock</span></div>
+    <h1>Estate Digital</h1>
+    <p class="subtitle">Admin Dashboard</p>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <form method="post">
+      {% csrf_token %}
+      <label>Username</label>
+      <input type="text" name="username" placeholder="Enter username" required autofocus>
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Enter password" required>
+      <button type="submit"><span class="material-symbols-outlined" style="font-size:16px;">login</span> Sign In</button>
+    </form>
+  </div>
+</body>
+</html>

@@ -1,26 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useSiteData } from '../../context/SiteContext';
 
 const Footer = () => {
-  const footerLinks = {
-    Navigate: [
-      { label: 'Home', path: '/' },
-      { label: 'About', path: '/about' },
-      { label: 'Services', path: '/services' },
-      { label: 'Work', path: '/work' },
-      { label: 'Contact', path: '/contact' },
-    ],
-    Connect: [
-      { label: 'Instagram', path: '#' },
-      { label: 'LinkedIn', path: '#' },
-      { label: 'Twitter / X', path: '#' },
-    ],
-    Legal: [
-      { label: 'Privacy Policy', path: '#' },
-      { label: 'Terms of Service', path: '#' },
-      { label: 'Careers', path: '#' },
-    ],
-  };
+  const { settings, footerLinks } = useSiteData();
+
+  const brandName = settings?.brand_name || 'ESTATE DIGITAL';
+  const brandDesc = settings?.description || 'Building the structural integrity of the web for world-class brands and visionaries.';
+  const brandEmail = settings?.email || 'studio@estatedigital.com';
+  const copyright = settings?.copyright_text || '© 2024 Estate Digital. Architectural Precision.';
 
   return (
     <footer className="bg-surface-container-lowest border-t border-on-surface/10">
@@ -28,26 +16,26 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-24 items-start mb-24">
           {/* Brand */}
           <div className="md:col-span-4 space-y-8">
-            <p className="text-2xl font-headline italic text-primary tracking-tighter">ESTATE DIGITAL</p>
+            <p className="text-2xl font-headline italic text-primary tracking-tighter">{brandName}</p>
             <p className="text-sm font-light text-on-surface-variant leading-relaxed max-w-xs">
-              Building the structural integrity of the web for world-class brands and visionaries.
+              {brandDesc}
             </p>
             <a
-              href="mailto:studio@estatedigital.com"
+              href={`mailto:${brandEmail}`}
               className="text-lg font-headline hover:text-primary transition-colors duration-500 block"
             >
-              studio@estatedigital.com
+              {brandEmail}
             </a>
           </div>
 
           {/* Links */}
-          {Object.entries(footerLinks).map(([category, links]) => (
-            <div key={category} className="md:col-span-2 flex flex-col space-y-5">
-              <h5 className="text-[10px] uppercase tracking-widest text-primary mb-2">{category}</h5>
-              {links.map((link) =>
+          {footerLinks.map((category) => (
+            <div key={category.id || category.name} className="md:col-span-2 flex flex-col space-y-5">
+              <h5 className="text-[10px] uppercase tracking-widest text-primary mb-2">{category.name}</h5>
+              {(category.links || []).map((link) =>
                 link.path.startsWith('/') && !link.path.startsWith('/#') ? (
                   <Link
-                    key={link.label}
+                    key={link.id || link.label}
                     to={link.path}
                     className="text-on-surface/50 text-sm hover:text-primary hover:underline underline-offset-4 decoration-primary transition-all"
                   >
@@ -55,7 +43,7 @@ const Footer = () => {
                   </Link>
                 ) : (
                   <a
-                    key={link.label}
+                    key={link.id || link.label}
                     href={link.path}
                     className="text-on-surface/50 text-sm hover:text-primary hover:underline underline-offset-4 decoration-primary transition-all"
                   >
@@ -78,7 +66,7 @@ const Footer = () => {
         <div className="w-full h-[1px] bg-on-surface/10 mb-12"></div>
         <div className="flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-[10px] tracking-widest text-on-surface/30 uppercase">
-            © 2024 Estate Digital. Architectural Precision.
+            {copyright}
           </p>
           <p className="text-[10px] tracking-widest text-on-surface/30 uppercase">
             All Rights Reserved.

@@ -1,18 +1,14 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useSmoothScroll } from '../../context/SmoothScroll';
+import { useSiteData } from '../../context/SiteContext';
 
 const Navbar = () => {
   const location = useLocation();
   const { lenis } = useSmoothScroll();
+  const { settings, navLinks } = useSiteData();
 
-  const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'Work', path: '/work' },
-    { name: 'Services', path: '/services' },
-    { name: 'About', path: '/about' },
-    { name: 'Contact', path: '/contact' },
-  ];
+  const brandName = settings?.brand_name || 'ESTATE DIGITAL';
 
   const isActive = (path) => {
     if (path === '/') return location.pathname === '/';
@@ -30,13 +26,13 @@ const Navbar = () => {
         onClick={handleLogoClick}
         className="text-xl tracking-tighter font-headline italic text-on-surface hover:text-primary transition-colors duration-500"
       >
-        ESTATE DIGITAL
+        {brandName}
       </Link>
 
       <div className="hidden md:flex items-center gap-12">
         {navLinks.map((link) => (
           <Link
-            key={link.name}
+            key={link.id || link.label}
             to={link.path}
             className={`text-[10px] tracking-[0.2em] uppercase font-medium transition-colors duration-500 relative pb-1
               ${isActive(link.path)
@@ -44,7 +40,7 @@ const Navbar = () => {
                 : 'text-on-surface/70 hover:text-primary'
               }`}
           >
-            {link.name}
+            {link.label}
           </Link>
         ))}
       </div>
